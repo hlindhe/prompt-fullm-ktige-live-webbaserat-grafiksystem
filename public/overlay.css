@@ -1,0 +1,148 @@
+:root {
+  --safe-x: 72px;
+  --safe-y: 54px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.agenda-overlay {
+  position: absolute;
+  left: var(--safe-x);
+  right: var(--safe-x);
+  bottom: var(--safe-y);
+  display: flex;
+  align-items: stretch;
+  min-height: 76px;
+  color: #f8fafc;
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.45));
+  transform: translateY(130%);
+  opacity: 0;
+  transition: transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 240ms ease;
+}
+
+.agenda-overlay.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.agenda-paragraph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  padding: 0 26px;
+  background: #0f766e;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.agenda-title {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding: 0 28px;
+  background: rgba(17, 24, 39, 0.95);
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nameplate-overlay {
+  position: absolute;
+  left: var(--safe-x);
+  bottom: 152px;
+  display: grid;
+  grid-template-columns: 12px minmax(360px, 560px);
+  min-height: 112px;
+  color: #fff;
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.45));
+  transform: translateX(-120%);
+  opacity: 0;
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 180ms ease;
+}
+
+.nameplate-overlay.visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.nameplate-color {
+  background: var(--party-color, #2dd4bf);
+}
+
+.nameplate-body {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 20px 26px;
+  background: rgba(15, 23, 42, 0.96);
+}
+
+.nameplate-body strong {
+  font-size: 44px;
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.nameplate-body span {
+  color: #cbd5e1;
+  font-size: 21px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.vote-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: rgba(4, 10, 22, 0.88);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --safe-x: 22px;
+    --safe-y: 22px;
+  }
+
+  .agenda-title {
+    font-size: 22px;
+    white-space: normal;
+  }
+
+  .agenda-paragraph {
+    min-width: 86px;
+    font-size: 24px;
+  }
+
+  .nameplate-overlay {
+    right: var(--safe-x);
+    grid-template-columns: 10px 1fr;
+  }
+
+  .nameplate-body strong {
+    font-size: 30px;
+  }
+}

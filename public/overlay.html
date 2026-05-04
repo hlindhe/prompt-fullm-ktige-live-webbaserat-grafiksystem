@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fullmäktige Live - Overlay</title>
+    <link rel="stylesheet" href="/overlay.css" />
+  </head>
+  <body>
+    <div class="stage">
+      <section id="agendaOverlay" class="agenda-overlay">
+        <span id="agendaParagraph" class="agenda-paragraph"></span>
+        <span id="agendaTitle" class="agenda-title"></span>
+      </section>
+
+      <section id="nameplateOverlay" class="nameplate-overlay">
+        <div id="nameplateColor" class="nameplate-color"></div>
+        <div class="nameplate-body">
+          <strong id="nameplateName"></strong>
+          <span id="nameplateMeta"></span>
+        </div>
+      </section>
+
+      <section id="voteOverlay" class="vote-overlay">
+        <h1 id="voteTitle"></h1>
+        <div id="voteTotals" class="vote-totals"></div>
+      </section>
+    </div>
+    <script src="/overlay.js"></script>
+  </body>
+</html>

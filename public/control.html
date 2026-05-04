@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fullmäktige Live - Kontrollpanel</title>
+    <link rel="stylesheet" href="/control.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Fullmäktige Live</p>
+          <h1 id="workspaceName">Kontrollpanel</h1>
+        </div>
+        <div class="status-group">
+          <span id="socketStatus" class="status">Ansluter</span>
+          <a class="overlay-link" href="/overlay.html" target="_blank">Öppna overlay</a>
+          <button id="clearAll" class="panic">Clear All</button>
+        </div>
+      </header>
+
+      <section class="layout">
+        <section class="panel agenda-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Aktiv ärendepunkt</p>
+              <h2>Ärendelista</h2>
+            </div>
+            <span id="activeAgendaLabel" class="live-pill">Ingen live</span>
+          </div>
+          <div id="agendaList" class="agenda-list"></div>
+        </section>
+
+        <section class="panel member-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Manuell namnskylt</p>
+              <h2>Ledamotsgrid</h2>
+            </div>
+            <span id="activeNameLabel" class="live-pill">Ingen live</span>
+          </div>
+          <div id="memberGrid" class="member-grid"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/control.js"></script>
+  </body>
+</html>
